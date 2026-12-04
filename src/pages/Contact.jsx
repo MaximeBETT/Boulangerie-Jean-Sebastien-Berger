@@ -35,55 +35,51 @@ function Contact() {
   return (
     <div className="contact-page">
       <div className="contact-hero">
-        <h1>Contactez-nous</h1>
-        <p>Une question, une commande spéciale ? N'hésitez pas à nous écrire !</p>
+        <p className="eyebrow">On est tout près</p>
+        <h1>Un mot, une question ?<br /><em>Écrivez-nous.</em></h1>
+        <p>Une commande spéciale ou simplement envie de nous dire bonjour ?</p>
       </div>
 
       <div className="container contact-container">
         <div className="contact-grid">
           {/* Informations de contact */}
           <div className="contact-info">
-            <h2>Nos Coordonnées</h2>
+            <p className="eyebrow">La maison Berger</p>
+            <h2>Venez nous<br />rencontrer.</h2>
             
             <div className="info-card">
-              <span className="info-icon">📍</span>
+              <span className="info-icon" aria-hidden="true">01</span>
               <div>
                 <h3>Adresse</h3>
-                <p>12 Rue de la Paix</p>
-                <p>75001 Paris</p>
+                <p>44 Rue Jacques-Louis Hénon</p>
+                <p><a href="https://maps.google.com/?q=44+Rue+Jacques-Louis+H%C3%A9non,+69004+Lyon" target="_blank" rel="noreferrer">69004 Lyon · Croix-Rousse ↗</a></p>
               </div>
             </div>
 
             <div className="info-card">
-              <span className="info-icon">📞</span>
+              <span className="info-icon" aria-hidden="true">02</span>
               <div>
                 <h3>Téléphone</h3>
-                <p>01 23 45 67 89</p>
+                <p><a href="tel:+33472009455">04 72 00 94 55</a></p>
               </div>
             </div>
 
             <div className="info-card">
-              <span className="info-icon">✉️</span>
-              <div>
-                <h3>Email</h3>
-                <p>contact@boulangerie-berger.fr</p>
-              </div>
-            </div>
-
-            <div className="info-card">
-              <span className="info-icon">🕐</span>
+              <span className="info-icon" aria-hidden="true">03</span>
               <div>
                 <h3>Horaires</h3>
-                <p>Lun-Sam : 6h30 - 19h30</p>
-                <p>Dim : 7h00 - 13h00</p>
-                <p className="closed-text">Fermé le mercredi</p>
+                <p>Lun : 6h00 - 19h00</p>
+                <p>Mar-Ven : 6h00 - 20h00</p>
+                <p>Sam : 6h00 - 19h30 · Dim : fermé</p>
+                <p className="closed-text">Horaires indicatifs, appelez avant votre visite.</p>
               </div>
             </div>
           </div>
 
           {/* Formulaire */}
           <div className="contact-form-wrapper">
-            <h2>Envoyez-nous un message</h2>
+            <p className="eyebrow">À votre écoute</p>
+            <h2>Parlons de votre projet.</h2>
 
             {status === 'success' && (
               <div className="alert alert-success">
@@ -135,7 +131,7 @@ function Contact() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    placeholder="01 23 45 67 89"
+                    placeholder="04 72 00 94 55"
                   />
                 </div>
 

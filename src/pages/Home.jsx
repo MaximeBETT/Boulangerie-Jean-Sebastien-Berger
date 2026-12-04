@@ -1,197 +1,154 @@
-import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import './Home.css'
 
 function Home() {
-  const [currentImage, setCurrentImage] = useState(0)
-
-  const bakeryImages = [
-    {
-      url: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800',
-      alt: 'Intérieur de la boulangerie'
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1555507036-ab1f4038024a?w=800',
-      alt: 'Nos pains artisanaux'
-    }
-  ]
-
-  const nextImage = () => {
-    setCurrentImage((prev) => (prev + 1) % bakeryImages.length)
-  }
-
-  const prevImage = () => {
-    setCurrentImage((prev) => (prev - 1 + bakeryImages.length) % bakeryImages.length)
-  }
-
   return (
     <div className="home">
-      {/* Hero Section */}
       <section className="hero">
-        <div className="hero-overlay">
-          <h1>Boulangerie Jean-Sébastien Berger</h1>
-          <p className="hero-subtitle">Artisan boulanger - Le goût de la tradition</p>
-          <a href="#presentation" className="hero-cta">Découvrir notre histoire</a>
-        </div>
-      </section>
-
-      {/* Présentation */}
-      <section id="presentation" className="section presentation">
-        <div className="container">
-          <h2 className="section-title">Notre Histoire</h2>
-          <div className="presentation-content">
-            <div className="presentation-text">
-              <p>
-                Bienvenue à la <strong>Boulangerie Jean-Sébastien Berger</strong>, un lieu où la passion 
-                du pain se transmet de génération en génération. Fondée il y a plus de 30 ans, 
-                notre boulangerie est devenue un incontournable du quartier.
-              </p>
-              <p>
-                Jean-Sébastien Berger, artisan boulanger passionné, perpétue les traditions 
-                de la boulangerie française tout en y apportant sa touche personnelle. Chaque matin, 
-                dès 4 heures, il façonne avec amour des pains, viennoiseries et pâtisseries 
-                à partir d'ingrédients soigneusement sélectionnés.
-              </p>
-              <p>
-                Notre engagement : vous offrir chaque jour des produits frais, faits maison, 
-                avec des farines de qualité et un savoir-faire authentique. Chez nous, 
-                le respect de la tradition et la qualité des ingrédients sont au cœur de 
-                chaque création.
-              </p>
-            </div>
-            <div className="presentation-values">
-              <div className="value-card">
-                <span className="value-icon">🌾</span>
-                <h3>Ingrédients de qualité</h3>
-                <p>Farines sélectionnées et produits frais du terroir</p>
-              </div>
-              <div className="value-card">
-                <span className="value-icon">👨‍🍳</span>
-                <h3>Savoir-faire artisanal</h3>
-                <p>Plus de 30 ans d'expérience et de passion</p>
-              </div>
-              <div className="value-card">
-                <span className="value-icon">❤️</span>
-                <h3>Fait avec amour</h3>
-                <p>Chaque produit est préparé à la main chaque jour</p>
-              </div>
-            </div>
+        <div className="hero-copy">
+          <p className="eyebrow"><span /> Boulangerie artisanale · Lyon Croix-Rousse</p>
+          <h1>Le goût des choses <em>bien faites.</em></h1>
+          <p className="hero-subtitle">
+            Boulangerie-pâtisserie au cœur de la Croix-Rousse, à Lyon.
+          </p>
+          <div className="hero-actions">
+            <a href="#histoire" className="button button-dark">Découvrir la maison <span aria-hidden="true">↗</span></a>
+            <Link to="/contact" className="text-link">Nous contacter <span aria-hidden="true">→</span></Link>
+          </div>
+          <div className="hero-note">
+            <span className="hero-note-mark" aria-hidden="true">“</span>
+            <p>Façonné avec passion,<br />partagé avec vous.</p>
           </div>
         </div>
+        <div className="hero-visual">
+          <img
+            src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1400&auto=format&fit=crop&q=90"
+            alt="Photo d’illustration de pains artisanaux"
+          />
+          <div className="hero-image-label">
+            <span>BOULANGERIE · LYON</span>
+            <strong>Le bon pain</strong>
+          </div>
+          <span className="hero-stamp" aria-hidden="true">Quartier<br /><strong>Croix-Rousse</strong></span>
+        </div>
       </section>
 
-      {/* Galerie Photos */}
-      <section className="section gallery-section">
-        <div className="container">
-          <h2 className="section-title">Notre Boulangerie</h2>
-          <div className="gallery">
-            <button className="gallery-btn prev" onClick={prevImage} aria-label="Photo précédente">
-              ‹
-            </button>
-            <div className="gallery-image-container">
+      <div className="promise-strip" aria-label="Boulangerie-pâtisserie dans le quartier de la Croix-Rousse">
+        <span>Boulangerie</span><i aria-hidden="true">✳</i>
+        <span>Pâtisserie</span><i aria-hidden="true">✳</i>
+        <span>La Croix-Rousse, Lyon</span>
+      </div>
+
+      <section id="histoire" className="section story-section">
+        <div className="container story-grid">
+          <div className="story-heading">
+            <p className="eyebrow">Une adresse de quartier</p>
+            <h2>Au cœur de la<br /><em>Croix-Rousse.</em></h2>
+            <div className="story-photo">
               <img
-                src={bakeryImages[currentImage].url}
-                alt={bakeryImages[currentImage].alt}
-                className="gallery-image"
+                src="/images/boulangerie-jean-sebastien-berger.png"
+                alt="Devanture de la Boulangerie Jean-Sébastien Berger, rue Jacques-Louis Hénon à Lyon"
+                loading="lazy"
               />
-              <p className="gallery-caption">{bakeryImages[currentImage].alt}</p>
+              <span>La devanture de la boulangerie, à la Croix-Rousse.</span>
             </div>
-            <button className="gallery-btn next" onClick={nextImage} aria-label="Photo suivante">
-              ›
-            </button>
           </div>
-          <div className="gallery-dots">
-            {bakeryImages.map((_, index) => (
-              <button
-                key={index}
-                className={`dot ${index === currentImage ? 'active' : ''}`}
-                onClick={() => setCurrentImage(index)}
-                aria-label={`Photo ${index + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Horaires */}
-      <section className="section hours-section">
-        <div className="container">
-          <h2 className="section-title">Horaires d'ouverture</h2>
-          <div className="hours-card">
-            <div className="hours-grid">
-              <div className="hours-row">
-                <span className="day">Lundi</span>
-                <span className="time">6h30 - 19h30</span>
-              </div>
-              <div className="hours-row">
-                <span className="day">Mardi</span>
-                <span className="time">6h30 - 19h30</span>
-              </div>
-              <div className="hours-row closed">
-                <span className="day">Mercredi</span>
-                <span className="time">Fermé</span>
-              </div>
-              <div className="hours-row">
-                <span className="day">Jeudi</span>
-                <span className="time">6h30 - 19h30</span>
-              </div>
-              <div className="hours-row">
-                <span className="day">Vendredi</span>
-                <span className="time">6h30 - 19h30</span>
-              </div>
-              <div className="hours-row">
-                <span className="day">Samedi</span>
-                <span className="time">6h30 - 19h30</span>
-              </div>
-              <div className="hours-row">
-                <span className="day">Dimanche</span>
-                <span className="time">7h00 - 13h00</span>
-              </div>
+          <div className="story-copy">
+            <p className="story-lead">
+              Une boulangerie-pâtisserie de quartier, au cœur de la Croix-Rousse.
+            </p>
+            <p>
+              Retrouvez la Boulangerie Jean-Sébastien Berger au 44 rue Jacques-Louis Hénon, dans le 4ᵉ arrondissement de Lyon.
+            </p>
+            <p>
+              Les meringues sont la spécialité la plus souvent citée par les clients. La brioche à la praline et le sacristain figurent également parmi les gourmandises recommandées.
+            </p>
+            <Link to="/contact" className="text-link story-link">Passez nous voir <span aria-hidden="true">→</span></Link>
+            <div className="story-stats">
+              <div><strong>69004</strong><small>Lyon 4ᵉ arrondissement</small></div>
+              <div><strong>Croix-Rousse</strong><small>Le quartier</small></div>
+              <div><strong>Meringues</strong><small>La spécialité citée</small></div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Localisation */}
-      <section className="section location-section">
-        <div className="container">
-          <h2 className="section-title">Nous trouver</h2>
-          <div className="location-content">
-            <div className="location-info">
-              <div className="location-detail">
-                <span className="location-icon">📍</span>
-                <div>
-                  <h3>Adresse</h3>
-                  <p>12 Rue de la Paix</p>
-                  <p>75001 Paris</p>
-                </div>
-              </div>
-              <div className="location-detail">
-                <span className="location-icon">📞</span>
-                <div>
-                  <h3>Téléphone</h3>
-                  <p>01 23 45 67 89</p>
-                </div>
-              </div>
-              <div className="location-detail">
-                <span className="location-icon">🚇</span>
-                <div>
-                  <h3>Accès</h3>
-                  <p>Métro Opéra (lignes 3, 7, 8)</p>
-                  <p>Bus 21, 27, 95</p>
-                </div>
-              </div>
+      <section className="section specialties-section">
+        <div className="container specialties-layout">
+          <div className="specialties-heading">
+            <p className="eyebrow">Les gourmandises de la maison</p>
+            <h2>Quelques douceurs<br /><em>à ne pas manquer.</em></h2>
+            <p>Les meringues sont la spécialité souvent citée par les habitués. À retrouver, selon les fournées, aux côtés des viennoiseries et pâtisseries maison.</p>
+            <img
+              className="specialties-photo"
+              src="/images/gourmandises-jean-sebastien-berger.png"
+              alt="Vitrine de la boulangerie avec des meringues, pâtisseries et viennoiseries"
+              loading="lazy"
+            />
+          </div>
+          <div className="specialty-list">
+            <article className="specialty-item">
+              <span>01</span>
+              <div><h3>Meringues</h3><p>La spécialité de la maison, en plusieurs parfums.</p></div>
+              <span className="specialty-star" aria-hidden="true">✳</span>
+            </article>
+            <article className="specialty-item">
+              <span>02</span>
+              <div><h3>Brioche à la praline</h3><p>Une douceur lyonnaise à savourer au fil des fournées.</p></div>
+              <span className="specialty-star" aria-hidden="true">✳</span>
+            </article>
+            <article className="specialty-item">
+              <span>03</span>
+              <div><h3>Sacristain & gourmandises</h3><p>Viennoiseries et petits plaisirs préparés sur place.</p></div>
+              <span className="specialty-star" aria-hidden="true">✳</span>
+            </article>
+            <div className="specialty-rating">
+              <span className="rating-stars" aria-label="Note de 4,2 sur 5">★★★★☆</span>
+              <p><strong>4,2 / 5</strong> · plus de 210 avis recensés en ligne</p>
             </div>
-            <div className="map-container">
+            <a className="text-link specialty-review-link" href="https://www.google.com/maps/search/?api=1&query=Boulangerie+Jean-S%C3%A9bastien+Berger+44+Rue+Jacques-Louis+H%C3%A9non+Lyon" target="_blank" rel="noreferrer">
+              Lire les avis et préparer votre visite <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section visit-section">
+        <div className="container">
+          <div className="visit-heading">
+            <div>
+              <p className="eyebrow">Au cœur de la Croix-Rousse</p>
+              <h2>À bientôt <em>chez nous.</em></h2>
+            </div>
+            <Link to="/contact" className="button button-outline">Nous trouver <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div className="visit-grid">
+            <div className="visit-card hours-card">
+              <p className="eyebrow">Nos horaires</p>
+              <h3>Les fournées<br />commencent tôt.</h3>
+              <div className="hours-grid">
+                <div className="hours-row"><span>Lundi</span><strong>6h00 – 19h00</strong></div>
+                <div className="hours-row"><span>Mardi</span><strong>6h00 – 20h00</strong></div>
+                <div className="hours-row"><span>Mercredi</span><strong>6h00 – 20h00</strong></div>
+                <div className="hours-row"><span>Jeudi</span><strong>6h00 – 20h00</strong></div>
+                <div className="hours-row"><span>Vendredi</span><strong>6h00 – 20h00</strong></div>
+                <div className="hours-row"><span>Samedi</span><strong>6h00 – 19h30</strong></div>
+                <div className="hours-row closed"><span>Dimanche</span><strong>Fermé</strong></div>
+              </div>
+              <p className="hours-note">Horaires publiés à titre indicatif. Un appel permet de les confirmer.</p>
+            </div>
+            <div className="visit-map">
               <iframe
-                title="Localisation Boulangerie Jean-Sébastien Berger"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.8!2d2.3308!3d48.8698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e3a5a5a5a5a%3A0x5a5a5a5a5a5a5a5a!2sRue%20de%20la%20Paix%2C%2075002%20Paris!5e0!3m2!1sfr!2sfr!4v1234567890"
-                width="100%"
-                height="350"
-                style={{ border: 0, borderRadius: '12px' }}
-                allowFullScreen=""
+                title="Localisation de la boulangerie Jean-Sébastien Berger"
+                src="https://maps.google.com/maps?q=44%20Rue%20Jacques-Louis%20H%C3%A9non%2C%2069004%20Lyon&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-              ></iframe>
+              />
+              <div className="map-address">
+                <span className="map-pin" aria-hidden="true">↗</span>
+                <div><small>VOTRE BOULANGERIE · CROIX-ROUSSE</small><strong>44 Rue Jacques-Louis Hénon, 69004 Lyon</strong></div>
+                <a href="https://maps.google.com/?q=44+Rue+Jacques-Louis+H%C3%A9non,+69004+Lyon" target="_blank" rel="noreferrer" aria-label="Ouvrir l'itinéraire dans Google Maps">↗</a>
+              </div>
             </div>
           </div>
         </div>

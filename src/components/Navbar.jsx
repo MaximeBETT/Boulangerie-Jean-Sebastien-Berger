@@ -17,29 +17,29 @@ function Navbar() {
     <nav className="navbar">
       <div className="navbar-container">
         <Link to="/" className="navbar-logo" onClick={closeMenu}>
-          <span className="logo-icon">🥖</span>
-          <span className="logo-text">Boulangerie J-S Berger</span>
+          <span className="logo-mark" aria-hidden="true">B</span>
+          <span className="logo-text">
+            <strong>Jean-Sébastien Berger</strong>
+            <small>BOULANGER · ARTISAN</small>
+          </span>
         </Link>
 
         <button
           className={`hamburger ${menuOpen ? 'open' : ''}`}
           onClick={toggleMenu}
-          aria-label="Menu de navigation"
+          aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
         >
           <span></span>
           <span></span>
           <span></span>
         </button>
 
-        <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
+        <ul id="primary-navigation" className={`nav-links ${menuOpen ? 'open' : ''}`}>
           <li>
             <Link to="/" className={isActive('/')} onClick={closeMenu}>
               Accueil
-            </Link>
-          </li>
-          <li>
-            <Link to="/produits" className={isActive('/produits')} onClick={closeMenu}>
-              Nos Produits
             </Link>
           </li>
           <li>
@@ -50,7 +50,7 @@ function Navbar() {
           {isAuthenticated ? (
             <>
               <li>
-                <Link to="/admin" className={isActive('/admin')} onClick={closeMenu}>
+                <Link to="/admin" className={`nav-admin-link ${isActive('/admin')}`} onClick={closeMenu}>
                   Administration
                 </Link>
               </li>

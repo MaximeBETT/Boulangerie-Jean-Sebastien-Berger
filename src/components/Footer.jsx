@@ -6,31 +6,34 @@ function Footer() {
     <footer className="footer">
       <div className="footer-container">
         <div className="footer-section">
-          <h3>🥖 Boulangerie J-S Berger</h3>
-          <p>Artisan boulanger depuis des générations. Des produits frais et faits maison chaque jour.</p>
+          <Link to="/" className="footer-brand">
+            <span className="footer-brand-mark" aria-hidden="true">B</span>
+            <span>Jean-Sébastien Berger<small>BOULANGER · ARTISAN</small></span>
+          </Link>
+          <p>Boulangerie-pâtisserie au cœur du quartier de la Croix-Rousse, à Lyon.</p>
         </div>
 
         <div className="footer-section">
           <h3>Navigation</h3>
           <ul>
             <li><Link to="/">Accueil</Link></li>
-            <li><Link to="/produits">Nos Produits</Link></li>
             <li><Link to="/contact">Contact</Link></li>
           </ul>
         </div>
 
         <div className="footer-section">
           <h3>Horaires</h3>
-          <p>Lundi - Samedi : 6h30 - 19h30</p>
-          <p>Dimanche : 7h00 - 13h00</p>
-          <p className="footer-closed">Fermé le mercredi</p>
+          <p>Lun. : 6h00 - 19h00</p>
+          <p>Mar. - ven. : 6h00 - 20h00</p>
+          <p>Sam. : 6h00 - 19h30 · dim. fermé</p>
+          <p className="footer-closed">Horaires à confirmer par téléphone</p>
         </div>
 
         <div className="footer-section">
           <h3>Contact</h3>
-          <p>📍 12 Rue de la Paix, 75001 Paris</p>
-          <p>📞 01 23 45 67 89</p>
-          <p>✉️ contact@boulangerie-berger.fr</p>
+          <p>44 Rue Jacques-Louis Hénon</p>
+          <p>69004 Lyon · Croix-Rousse</p>
+          <p><a href="tel:+33472009455">04 72 00 94 55</a></p>
         </div>
       </div>
 
