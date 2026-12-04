@@ -3,7 +3,7 @@ JE veux créer un site vitrine pour la Boulangerie jean-sébastien Berger.
 -je veux un site entièrement sécurisé
 -je veux un site parfaitement responsive adapté au mobile aussi
 -je veux un site intéractif
-- je veux un site simple
+-je veux un site simple
 -je veux que le site soit en react
 -je veux une page d'accueil / produits / contact
 
